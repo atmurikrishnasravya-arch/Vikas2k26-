@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Vyuha | VIKAS</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.event-detail-page {
+    min-height: 100vh;
+    padding: 100px 7% 60px;
+    background: #080d1c;
+    color: white;
+    overflow: hidden;
+}
+
+.event-detail-hero {
+    text-align: center;
+    padding: 40px 10px 60px;
+    animation: fadeIn 1.2s ease both;
+}
+
+.event-detail-hero h1 {
+    font-size: clamp(48px, 10vw, 90px);
+    color: #c6ff00;
+    animation: floatTitle 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 20px rgba(198,255,0,.6);
+}
+
+.event-detail-hero p {
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.event-detail-hero .tag {
+    color: #c6ff00;
+    letter-spacing: 3px;
+}
+
+/* MAYA VYUHA ANIMATION */
+
+.paper-scene {
+    height: 230px;
+    max-width: 350px;
+    margin: 20px auto 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 700px;
+}
+
+.paper-ring {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 2px solid rgba(198,255,0,.65);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(198,255,0,.25);
+    animation: ringRotate 5s linear infinite;
+}
+
+.paper-ring-two {
+    width: 230px;
+    height: 110px;
+    border-color: #a855f7;
+    transform: rotateX(65deg);
+    animation: ringReverse 7s linear infinite;
+}
+
+.paper-sheet {
+    width: 105px;
+    height: 135px;
+    background: linear-gradient(145deg, #ffffff, #dce8c0);
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+    transform: rotate(-8deg);
+    box-shadow: 0 0 25px rgba(198,255,0,.5);
+    animation: paperFloat 3s ease-in-out infinite;
+}
+
+.paper-sheet::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    color: #72a000;
+    font-size: 22px;
+}
+
+.paper-sheet::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 55px;
+    width: 70px;
+    height: 3px;
+    background: #9bbd42;
+    box-shadow: 0 13px #9bbd42, 0 26px #9bbd42,
+                0 39px #9bbd42;
+}
+
+.paper-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #c6ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #c6ff00;
+    animation: dotFloat 2s ease-in-out infinite;
+}
+
+.paper-dot-one {
+    top: 30px;
+    left: 20%;
+}
+
+.paper-dot-two {
+    bottom: 35px;
+    right: 18%;
+    animation-delay: .7s;
+}
+
+.paper-dot-three {
+    top: 50%;
+    right: 10%;
+    animation-delay: 1.2s;
+}
+
+@keyframes paperFloat {
+    0%,100% {
+        transform: translateY(0) rotate(-8deg);
+        box-shadow: 0 0 20px rgba(198,255,0,.4);
+    }
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+        box-shadow: 0 0 40px rgba(198,255,0,.8);
+    }
+}
+
+@keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ringReverse {
+    from { transform: rotateX(65deg) rotate(360deg); }
+    to { transform: rotateX(65deg) rotate(0deg); }
+}
+
+@keyframes dotFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-15px) scale(1.4); }
+}
+
+/* CONTENT CARDS */
+
+.event-detail-content {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.event-detail-content > div {
+    padding: 28px;
+    border: 1px solid rgba(198,255,0,.3);
+    border-radius: 20px;
+    background: #151c30;
+    animation: cardIn .9s ease both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.event-detail-content > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(198,255,0,.2);
+}
+
+.event-detail-content h2 {
+    color: #c6ff00;
+}
+
+.event-detail-content p,
+.event-detail-content li {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.event-detail-content .event-register-card {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.event-register-button {
+    display: inline-block;
+    padding: 16px 35px;
+    margin-top: 15px;
+    border-radius: 40px;
+    background: #c6ff00;
+    color: #080d1c;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform .3s ease;
+}
+
+.event-register-button:hover {
+    transform: scale(1.08);
+}
+
+@keyframes floatTitle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-18px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+    .event-detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .event-detail-content .event-register-card {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">VIKAS<span>.</span></a>
+    <a href="index.html" class="text-link">← Back to Home</a>
+</header>
+
+<main class="event-detail-page">
+
+<section class="event-detail-hero">
+    <div class="tag">VIKAS 2026 · TECHNICAL EVENT</div>
+
+    <h1>Maya Vyuha</h1>
+
+    <p>
+        Think beyond boundaries. Research your ideas.<br>
+        Present your knowledge. Inspire innovation.
+    </p>
+
+    <div class="paper-scene">
+        <div class="paper-ring"></div>
+        <div class="paper-ring paper-ring-two"></div>
+
+        <div class="paper-sheet"></div>
+
+        <span class="paper-dot paper-dot-one"></span>
+        <span class="paper-dot paper-dot-two"></span>
+        <span class="paper-dot paper-dot-three"></span>
+    </div>
+</section>
+
+<section class="event-detail-content">
+
+<div>
+    <h2>✦ About the Event</h2>
+    <p>
+        Maya Vyuha is a Paper Expo where participants present
+        their research, innovative concepts and technical
+        knowledge through paper presentations.
+    </p>
+</div>
+
+<div>
+    <h2>◷ Event Information</h2>
+    <p>Event: Paper Expo</p>
+    <p>Date: 14 December 2026</p>
+    <p>Venue: Sree rama engineering college</p>
+</div>
+
+<div>
+    <h2>✧ Rules & Guidelines</h2>
+    <ul>
+        <li>Present original research and ideas.</li>
+        <li>Prepare your presentation in advance.</li>
+        <li>Explain your topic clearly.</li>
+        <li>Follow the coordinators' instructions.</li>
+        <li>Maintain the allotted presentation time.</li>
+    </ul>
+</div>
+
+<div>
+    <h2>★ What to Expect</h2>
+    <p>
+        Explore new ideas, communicate technical knowledge
+        and showcase creativity through research.
+    </p>
+</div>
+
+<div class="event-register-card">
+    <h2>Ready to Present Your Ideas?</h2>
+    <p>Be part of Maya Vyuha at VIKAS 2026.</p>
+  <div class="Maya-card">
+    <h3>Registration Fee</h3>
+    <p>₹150 per participant</p>
+</div>
+
+<a href="Registration.html?event=Maya%20Vyuha"class="event-register-button"
+   class="maya-register">
+    Register Now ↗
+</a>
+</div>
+
+</section>
+</main>
+
+</body>
+</html>
+
+
+    

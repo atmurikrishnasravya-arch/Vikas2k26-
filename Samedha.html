@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samedha | VIKAS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.event-detail-page{min-height:100vh;padding:100px 7% 60px;background:#080d1c;color:white;overflow:hidden}
+.event-detail-hero{text-align:center;padding:40px 10px 60px;animation:fadeIn 1.2s ease both}
+.event-detail-hero h1{font-size:clamp(48px,10vw,90px);color:#00d4ff;animation:floatTitle 2s ease-in-out infinite alternate;text-shadow:0 0 20px rgba(0,212,255,.6)}
+.event-detail-hero p{color:#ccc;font-size:18px;line-height:1.8}
+.event-detail-hero .tag{color:#00d4ff;letter-spacing:3px}
+
+/* SAMEDHA GROUP ANIMATION */
+.team-scene{height:260px;max-width:420px;margin:20px auto 30px;position:relative;display:flex;align-items:center;justify-content:center}
+.team-circle{position:absolute;width:210px;height:210px;border:2px solid rgba(0,212,255,.55);border-radius:50%;box-shadow:0 0 25px rgba(0,212,255,.2);animation:teamSpin 8s linear infinite}
+.team-circle-two{width:270px;height:110px;border-color:#a855f7;animation:teamTilt 6s linear infinite}
+.team-person{position:absolute;font-size:55px;z-index:2;filter:drop-shadow(0 0 12px #00d4ff);animation:personMove 2s ease-in-out infinite}
+.person-one{left:10%;top:45px}
+.person-two{right:10%;top:45px;animation-delay:.5s}
+.person-three{bottom:20px;left:42%;animation-delay:1s}
+.team-bubble{position:absolute;font-size:30px;z-index:3;filter:drop-shadow(0 0 12px #00d4ff);animation:bubbleMove 2s ease-in-out infinite}
+.bubble-one{top:5px;left:32%}
+.bubble-two{top:10px;right:28%;animation-delay:.7s}
+.bubble-three{bottom:35px;right:12%;animation-delay:1.2s}
+.team-center{position:absolute;font-size:35px;z-index:4;color:#00d4ff;text-shadow:0 0 20px #00d4ff;animation:centerPulse 2s ease-in-out infinite}
+@keyframes teamSpin{to{transform:rotate(360deg)}}
+@keyframes teamTilt{from{transform:rotateX(65deg) rotate(0)}to{transform:rotateX(65deg) rotate(360deg)}}
+@keyframes personMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes bubbleMove{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.2)}}
+@keyframes centerPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:1}}
+
+/* CONTENT */
+.event-detail-content{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.event-detail-content>div{padding:28px;border:1px solid rgba(0,212,255,.3);border-radius:20px;background:#151c30;animation:cardIn .9s ease both;transition:transform .3s ease,box-shadow .3s ease}
+.event-detail-content>div:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(0,212,255,.2)}
+.event-detail-content h2{color:#00d4ff}
+.event-detail-content p,.event-detail-content li{color:#ccc;line-height:1.8}
+.event-detail-content .event-register-card{grid-column:1/-1;text-align:center}
+.event-register-button{display:inline-block;padding:16px 35px;margin-top:15px;border-radius:40px;background:#00d4ff;color:#080d1c;text-decoration:none;font-weight:bold;transition:transform .3s ease}
+.event-register-button:hover{transform:scale(1.08)}
+@keyframes floatTitle{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.event-detail-content{grid-template-columns:1fr}.event-detail-content .event-register-card{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="navbar">
+<a href="index.html" class="logo">VIKAS<span>.</span></a>
+<a href="index.html" class="text-link">← Back to Home</a>
+</header>
+
+<main class="event-detail-page">
+<section class="event-detail-hero">
+<div class="tag">VIKAS 2026 · TEAM EVENT</div>
+<h1>Samedha</h1>
+<p>Think Together. Solve Together. Succeed Together.<br>Share ideas. Collaborate. Create solutions.</p>
+
+<div class="team-scene">
+<div class="team-circle"></div>
+<div class="team-circle team-circle-two"></div>
+
+<span class="team-person person-one">👨🏻‍💻</span>
+<span class="team-person person-two">👩🏻‍💻</span>
+<span class="team-person person-three">👨🏽‍💻</span>
+
+<span class="team-bubble bubble-one">💬</span>
+<span class="team-bubble bubble-two">💡</span>
+<span class="team-bubble bubble-three">💬</span>
+
+<div class="team-center">✦</div>
+</div>
+</section>
+
+<section class="event-detail-content">
+<div>
+<h2>✦ About the Event</h2>
+<p>Samedha is a group problem-solving event where participants exchange ideas, discuss challenges and work together to develop creative and effective solutions.</p>
+</div>
+<div>
+<h2>◷ Event Information</h2>
+<p>Event: Group Problem Solving</p>
+<p>Date: 15 December 2026</p>
+<p>Venue: Sree rama engineering college</p>
+</div>
+<div>
+<h2>✧ Rules & Guidelines</h2>
+<ul>
+<li>Actively participate in group discussions.</li>
+<li>Listen to and respect everyone's ideas.</li>
+<li>Work together to identify possible solutions.</li>
+<li>Communicate your ideas clearly.</li>
+<li>Follow the coordinators' instructions.</li>
+</ul>
+</div>
+<div>
+<h2>★ What to Expect</h2>
+<p>Experience interactive discussions, brainstorming activities, teamwork and collaborative problem-solving challenges that develop leadership and critical thinking.</p>
+</div>
+  <div class="event-register-card">
+<h2>Ready to Think as a Team?</h2>
+<p>Bring your ideas together at Samedha – VIKAS 2026.</p>
+    <div class="Samedha-card">
+    <h3>Registration Fee</h3>
+    <p>₹100 per participant</p>
+</div>
+<a href="Registration.html?event=Vakchaturya"class="event-register-button"
+  class="Samedha-register">
+    Register Now ↗
+</a>
+</section>
+</main>
+</body>
+</html>

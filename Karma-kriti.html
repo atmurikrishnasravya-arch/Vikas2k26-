@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karma Kriti | VIKAS</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.event-detail-page {
+    min-height: 100vh;
+    padding: 100px 7% 60px;
+    background: #080d1c;
+    color: white;
+    overflow: hidden;
+}
+
+.event-detail-hero {
+    text-align: center;
+    padding: 60px 10px;
+    animation: fadeIn 1.2s ease both;
+}
+
+.event-detail-hero h1 {
+    font-size: clamp(48px, 10vw, 90px);
+    color: #c6ff00;
+    animation: floatTitle 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 20px rgba(198,255,0,.6);
+}
+
+.event-detail-hero p {
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.event-detail-hero .tag {
+    color: #a855f7;
+    letter-spacing: 3px;
+}
+
+/* SPATIAL COMPUTING ANIMATION */
+
+.spatial-scene {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 10px auto 25px;
+}
+
+.spatial-object {
+    font-size: 95px;
+    display: inline-block;
+    animation: spatialRotate 5s linear infinite,
+               spatialGlow 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #a855f7);
+}
+
+.spatial-ring {
+    position: absolute;
+    width: 145px;
+    height: 55px;
+    border: 3px solid #a855f7;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    animation: ringRotate 4s linear infinite;
+    box-shadow: 0 0 15px #a855f7;
+}
+
+.spatial-ring-two {
+    width: 175px;
+    height: 75px;
+    border-color: #00d4ff;
+    transform: rotate(45deg);
+    animation: ringRotate 5s linear infinite reverse;
+}
+
+.spatial-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #c6ff00;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #c6ff00;
+    animation: dotPulse 1.5s infinite alternate;
+}
+
+.event-detail-content {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.event-detail-content > div {
+    padding: 28px;
+    border: 1px solid rgba(168,85,247,.4);
+    border-radius: 20px;
+    background: #151c30;
+    animation: cardIn .9s ease both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.event-detail-content > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(168,85,247,.3);
+}
+
+.event-detail-content h2 {
+    color: #a855f7;
+}
+
+.event-detail-content p,
+.event-detail-content li {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.event-detail-content .event-register-card {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.event-register-button {
+    display: inline-block;
+    padding: 16px 35px;
+    margin-top: 15px;
+    border-radius: 40px;
+    background: #c6ff00;
+    color: #080d1c;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.event-register-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #c6ff00;
+}
+
+@keyframes floatTitle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-18px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spatialRotate {
+    from { transform: rotateY(0deg) rotateZ(0deg); }
+    to { transform: rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes spatialGlow {
+    0%, 100% { filter: drop-shadow(0 0 10px #a855f7); }
+    50% { filter: drop-shadow(0 0 30px #00d4ff); }
+}
+
+@keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes dotPulse {
+    from { transform: scale(.7); opacity: .5; }
+    to { transform: scale(1.5); opacity: 1; }
+}
+
+@media(max-width:650px) {
+    .event-detail-content {
+        grid-template-columns: 1fr;
+    }
+    .event-detail-content .event-register-card {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">VIKAS<span>.</span></a>
+    <a href="index.html" class="text-link">← Back to Home</a>
+</header>
+
+<main class="event-detail-page">
+
+<section class="event-detail-hero">
+
+    <div class="tag">VIKAS 2026 · INNOVATION EVENT</div>
+
+    <div class="spatial-scene">
+        <div class="spatial-ring"></div>
+        <div class="spatial-ring spatial-ring-two"></div>
+        <div class="spatial-object">🥽</div>
+        <div class="spatial-dot"></div>
+    </div>
+
+    <h1>Karma Kriti</h1>
+
+    <p>
+        Imagine beyond reality. Design the future.<br>
+        Combine creativity, spatial computing and AI innovation.
+    </p>
+
+</section>
+
+<section class="event-detail-content">
+
+<div>
+    <h2>✦ About the Event</h2>
+    <p>
+        Karma Kriti is an innovative platform focused on
+        Spatial Computing and AI Design. Participants get
+        an opportunity to transform creative business ideas
+        into futuristic and immersive design experiences.
+    </p>
+</div>
+
+<div>
+    <h2>◷ Event Information</h2>
+    <p>Event: Spatial Computing & AI Design</p>
+    <p>Date: 14 December 2026</p>
+    <p>Venue: SREE RAMA ENGINEERING COLLEGE</p>
+</div>
+
+<div>
+    <h2>✧ Rules & Guidelines</h2>
+    <ul>
+        <li>Develop an original and creative business idea.</li>
+        <li>Explore spatial computing and AI design concepts.</li>
+        <li>Present your design clearly.</li>
+        <li>Explain the purpose and application of your idea.</li>
+        <li>Follow the coordinators' instructions.</li>
+    </ul>
+</div>
+
+<div>
+    <h2>★ What to Expect</h2>
+    <p>
+        Explore futuristic technologies, experiment with
+        creative AI-powered designs and present innovative
+        solutions for real-world business ideas.
+    </p>
+</div>
+
+<div class="event-register-card">
+    <h2>Ready to Design the Future?</h2>
+    <p>Be part of Karma Kriti at VIKAS 2026.</p>
+  <div class="karma-card">
+            <h3>Registration Fee</h3>
+            <p>₹150 per participant</p>
+        </div>
+
+        <a href="Registration.html?event=Karam%20Kriti"class="event-register-button"
+           class="karma-register">
+            Register Now ↗
+</div>
+
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya Srishti | VIKAS</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.event-detail-page {
+    min-height: 100vh;
+    padding: 100px 7% 60px;
+    background: #080d1c;
+    color: white;
+    overflow: hidden;
+}
+
+.event-detail-hero {
+    text-align: center;
+    padding: 40px 10px 60px;
+    animation: fadeIn 1.2s ease both;
+}
+
+.event-detail-hero h1 {
+    font-size: clamp(48px, 10vw, 90px);
+    color: #00d4ff;
+    animation: floatTitle 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 20px rgba(0,212,255,.6);
+}
+
+.event-detail-hero p {
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.event-detail-hero .tag {
+    color: #00d4ff;
+    letter-spacing: 3px;
+}
+
+/* MAYA SRISHTI 3D ANIMATION */
+
+.prototype-scene {
+    height: 270px;
+    max-width: 400px;
+    margin: 20px auto 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 800px;
+}
+
+.prototype-ring {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 2px solid rgba(0,212,255,.65);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0,212,255,.3);
+    animation: ringSpin 6s linear infinite;
+}
+
+.prototype-ring-two {
+    width: 260px;
+    height: 115px;
+    border-color: #a855f7;
+    animation: ringTilt 5s linear infinite;
+}
+
+.prototype-core {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    color: #00d4ff;
+    text-shadow: 0 0 25px #00d4ff;
+    animation: coreRotate 4s ease-in-out infinite,
+               coreGlow 2s ease-in-out infinite;
+}
+
+.prototype-tool {
+    position: absolute;
+    font-size: 32px;
+    z-index: 4;
+    filter: drop-shadow(0 0 12px #00d4ff);
+    animation: toolOrbit 3s ease-in-out infinite;
+}
+
+.tool-one {
+    top: 15px;
+    left: 15%;
+}
+
+.tool-two {
+    top: 35px;
+    right: 12%;
+    animation-delay: .7s;
+}
+
+.tool-three {
+    bottom: 35px;
+    left: 17%;
+    animation-delay: 1.2s;
+}
+
+.tool-four {
+    bottom: 25px;
+    right: 17%;
+    animation-delay: 1.7s;
+}
+
+.prototype-platform {
+    position: absolute;
+    bottom: 5px;
+    width: 180px;
+    height: 25px;
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #00d4ff,
+                inset 0 0 15px #00d4ff;
+    animation: platformPulse 2s ease-in-out infinite;
+}
+
+@keyframes ringSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ringTilt {
+    from { transform: rotateX(65deg) rotate(0deg); }
+    to { transform: rotateX(65deg) rotate(360deg); }
+}
+
+@keyframes coreRotate {
+    0%,100% { transform: rotateY(0deg) translateY(0); }
+    50% { transform: rotateY(180deg) translateY(-12px); }
+}
+
+@keyframes coreGlow {
+    0%,100% { filter: drop-shadow(0 0 10px #00d4ff); }
+    50% { filter: drop-shadow(0 0 30px #00d4ff); }
+}
+
+@keyframes toolOrbit {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(20deg); }
+}
+
+@keyframes platformPulse {
+    0%,100% {
+        transform: scaleX(.8);
+        opacity: .5;
+    }
+    50% {
+        transform: scaleX(1.2);
+        opacity: 1;
+    }
+}
+
+/* CONTENT CARDS */
+
+.event-detail-content {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.event-detail-content > div {
+    padding: 28px;
+    border: 1px solid rgba(0,212,255,.3);
+    border-radius: 20px;
+    background: #151c30;
+    animation: cardIn .9s ease both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.event-detail-content > div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(0,212,255,.2);
+}
+
+.event-detail-content h2 {
+    color: #00d4ff;
+}
+
+.event-detail-content p,
+.event-detail-content li {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.event-detail-content .event-register-card {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.event-register-button {
+    display: inline-block;
+    padding: 16px 35px;
+    margin-top: 15px;
+    border-radius: 40px;
+    background: #00d4ff;
+    color: #080d1c;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform .3s ease;
+}
+
+.event-register-button:hover {
+    transform: scale(1.08);
+}
+
+@keyframes floatTitle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-18px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+    .event-detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .event-detail-content .event-register-card {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">VIKAS<span>.</span></a>
+    <a href="index.html" class="text-link">← Back to Home</a>
+</header>
+
+<main class="event-detail-page">
+
+<section class="event-detail-hero">
+    <div class="tag">VIKAS 2026 · TECHNICAL EVENT</div>
+
+    <h1>Maya Srishti</h1>
+
+    <p>
+        Imagine it. Build it. Bring it to life.<br>
+        Turn creative ideas into innovative prototypes.
+    </p>
+
+    <div class="prototype-scene">
+
+        <div class="prototype-ring"></div>
+        <div class="prototype-ring prototype-ring-two"></div>
+
+        <div class="prototype-core">⬡</div>
+
+        <span class="prototype-tool tool-one">🔧</span>
+        <span class="prototype-tool tool-two">⚙️</span>
+        <span class="prototype-tool tool-three">💡</span>
+        <span class="prototype-tool tool-four">🛠️</span>
+
+        <div class="prototype-platform"></div>
+
+    </div>
+</section>
+
+<section class="event-detail-content">
+
+<div>
+    <h2>✦ About the Event</h2>
+    <p>
+        Maya Srishti is a Prototype Expo where participants
+        showcase their innovative models, creative ideas
+        and working prototypes. Bring your imagination
+        to life through technology and creativity.
+    </p>
+</div>
+
+<div>
+    <h2>◷ Event Information</h2>
+    <p>Event: Prototype Expo</p>
+    <p>Team Size: Maximum 3 members</p>
+    <p>Date:14 December 2026 </p>
+    <p>Venue: sree rama engineering colkege</p>
+</div>
+
+<div>
+    <h2>✧ Rules & Guidelines</h2>
+    <ul>
+        <li>Present your own innovative prototype or model.</li>
+        <li>Explain the concept and purpose clearly.</li>
+        <li>Demonstrate how your prototype works.</li>
+        <li>Teams can have a maximum of 3 members.</li>
+        <li>Follow the coordinators' instructions.</li>
+    </ul>
+</div>
+
+<div>
+    <h2>★ What to Expect</h2>
+    <p>
+        Discover creative inventions, innovative models,
+        practical solutions and exciting technological ideas.
+        Showcase your creativity and engineering skills.
+    </p>
+</div>
+
+<div class="event-register-card">
+    <h2>Ready to Build Something Amazing?</h2>
+    <h2>Ready to Build Something Amazing?</h2>
+    <p>Showcase your innovation at Maya Srishti – VIKAS 2026.</p>
+  <div class="Srishti-card">
+    <h3>Registration Fee</h3>
+    <p>₹200 per team</p>
+</div>
+
+<a href="Registration.html?event=Maya%20Srishti"class="event-register-button"
+   class="Srishti-register">
+    Register Now ↗
+</a>
+</div>
+
+</section>
+</main>
+
+</body>
+</html>
+
+

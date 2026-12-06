@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medha AI | VIKAS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.event-detail-page{min-height:100vh;padding:100px 7% 60px;background:#080d1c;color:white;overflow:hidden}
+.event-detail-hero{text-align:center;padding:40px 10px 60px;animation:fadeIn 1.2s ease both}
+.event-detail-hero h1{font-size:clamp(48px,10vw,90px);color:#c6ff00;animation:floatTitle 2s ease-in-out infinite alternate;text-shadow:0 0 20px rgba(198,255,0,.6)}
+.event-detail-hero p{color:#ccc;font-size:18px;line-height:1.8}
+.event-detail-hero .tag{color:#c6ff00;letter-spacing:3px}
+
+/* MEDHA AI ANIMATION */
+.quiz-scene{height:250px;max-width:350px;margin:20px auto 30px;position:relative;display:flex;align-items:center;justify-content:center;perspective:700px}
+.brain-core{font-size:100px;z-index:2;filter:drop-shadow(0 0 20px #c6ff00);animation:brainPulse 2s ease-in-out infinite}
+.quiz-ring{position:absolute;width:190px;height:190px;border:2px solid rgba(198,255,0,.6);border-radius:50%;animation:quizSpin 6s linear infinite;box-shadow:0 0 20px rgba(198,255,0,.2)}
+.quiz-ring-two{width:240px;height:100px;border-color:#00d4ff;animation:quizTilt 5s linear infinite}
+.quiz-symbol{position:absolute;font-size:30px;color:#c6ff00;text-shadow:0 0 15px #c6ff00;animation:symbolFloat 2s ease-in-out infinite}
+.symbol-one{top:15px;left:15%}
+.symbol-two{top:25px;right:15%;animation-delay:.5s}
+.symbol-three{bottom:20px;left:20%;animation-delay:1s}
+.symbol-four{bottom:25px;right:18%;animation-delay:1.5s}
+@keyframes brainPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px #c6ff00)}50%{transform:scale(1.15);filter:drop-shadow(0 0 35px #c6ff00)}}
+@keyframes quizSpin{to{transform:rotate(360deg)}}
+@keyframes quizTilt{from{transform:rotateX(65deg) rotate(0)}to{transform:rotateX(65deg) rotate(360deg)}}
+@keyframes symbolFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(15deg)}}
+
+/* CONTENT */
+.event-detail-content{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.event-detail-content>div{padding:28px;border:1px solid rgba(198,255,0,.3);border-radius:20px;background:#151c30;animation:cardIn .9s ease both;transition:transform .3s ease,box-shadow .3s ease}
+.event-detail-content>div:hover{transform:translateY(-8px);box-shadow:0 0 25px rgba(198,255,0,.2)}
+.event-detail-content h2{color:#c6ff00}
+.event-detail-content p,.event-detail-content li{color:#ccc;line-height:1.8}
+.event-detail-content .event-register-card{grid-column:1/-1;text-align:center}
+.event-register-button{display:inline-block;padding:16px 35px;margin-top:15px;border-radius:40px;background:#c6ff00;color:#080d1c;text-decoration:none;font-weight:bold;transition:transform .3s ease}
+.event-register-button:hover{transform:scale(1.08)}
+@keyframes floatTitle{from{transform:translateY(0)}to{transform:translateY(-18px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.event-detail-content{grid-template-columns:1fr}.event-detail-content .event-register-card{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="navbar">
+<a href="index.html" class="logo">VIKAS<span>.</span></a>
+<a href="index.html" class="text-link">← Back to Home</a>
+</header>
+
+<main class="event-detail-page">
+<section class="event-detail-hero">
+<div class="tag">VIKAS 2026 · TECHNICAL EVENT</div>
+<h1>Medha AI</h1>
+<p>Think Smart. Answer Sharp.<br>Challenge your knowledge. Discover the power of AI.</p>
+
+<div class="quiz-scene">
+<div class="quiz-ring"></div>
+<div class="quiz-ring quiz-ring-two"></div>
+<div class="brain-core">🧠</div>
+<span class="quiz-symbol symbol-one">?</span>
+<span class="quiz-symbol symbol-two">✦</span>
+<span class="quiz-symbol symbol-three">💡</span>
+<span class="quiz-symbol symbol-four">⚡</span>
+</div>
+</section>
+
+<section class="event-detail-content">
+<div>
+<h2>✦ About the Event</h2>
+<p>Medha AI is an exciting quiz event designed to test participants' knowledge, logical thinking and awareness of artificial intelligence and emerging technologies.</p>
+</div>
+<div>
+<h2>◷ Event Information</h2>
+<p>Event: Technical Quiz</p>
+<p>Date: 15 DECEMBER 2026</p>
+<p>Venue:SREE RAMA ENGINEERING COLLEGE</p>
+</div>
+<div>
+<h2>✧ Rules & Guidelines</h2>
+<ul>
+<li>Participate in the quiz rounds as instructed.</li>
+<li>Listen carefully to each question.</li>
+<li>Answer within the allotted time.</li>
+<li>Maintain fair play throughout the event.</li>
+<li>Follow the coordinators' instructions.</li>
+</ul>
+</div>
+<div>
+<h2>★ What to Expect</h2>
+<p>Explore technology questions, AI challenges, logical reasoning rounds and exciting knowledge-based activities that encourage quick thinking.</p>
+</div>
+<div class="event-register-card">
+<h2>Ready to Challenge Your Mind?</h2>
+<p>Show your knowledge at Medha AI – VIKAS 2026.</p>
+  <div class="medha-card">
+    <h3>Registration Fee</h3>
+    <p>₹100 per participant</p>
+</div>
+
+<a href="Registration.html?event=Medha%20AI"class="event-register-button"
+   class="Medha-register">
+    Register Now ↗
+</a>
+</div>
+</section>
+</main>
+</body>
+</html>
