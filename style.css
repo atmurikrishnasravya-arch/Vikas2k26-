@@ -502,3 +502,14 @@
 .detail-card p {
   font-size: 16px;
 }
+.payment-qr {
+    display: block;
+    width: 250px;
+    max-width: 90%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+    background: white;
+    padding: 10px;
+    object-fit: contain;
+}
