@@ -293,7 +293,7 @@ button:disabled {
 <body>
 
 <header class="navbar">
-    <a href="index.html" class="logo">VIKAS<span>.</span></a>
+    <a href="index.html" class="logo">VIKAS<span>2K26</span></a>
     <a href="index.html" class="back-link">← Back to Home</a>
 </header>
 
@@ -409,50 +409,39 @@ button:disabled {
 
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbpEFGXUzryJwfzmbFWLyCCqs385FvRbtCFknBqjIXhK7D2xj1xd1s_8MLznKZeG2Uww/exec";
+const SUPABASE_URL = "https://bhnkzuokvwkblaboxzax.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_AmllckqyveUWSBtl2UzlxA_lOxPp4k8";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
 document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("registrationForm");
     const eventSelect = document.getElementById("event");
     const teamMembers = document.getElementById("teamMembers");
     const member2 = document.getElementById("member2");
     const member3 = document.getElementById("member3");
-
     const feeAmount = document.getElementById("feeAmount");
     const feeDescription = document.getElementById("feeDescription");
     const payButton = document.getElementById("payButton");
-
     const paymentSection = document.getElementById("paymentSection");
     const paymentAmount = document.getElementById("paymentAmount");
-
     const transactionId = document.getElementById("transactionId");
-    const registrationForm = document.getElementById("registrationForm");
     const message = document.getElementById("message");
 
     const eventFees = {
-        "Maya Vyuha": {
-            amount: 150,
-            description: "Per Participant"
-        },
-        "Maya Srishti": {
-            amount: 200,
-            description: "Per Team"
-        },
-        "Karma Kriti": {
-            amount: 150,
-            description: "Per Participant"
-        },
-        "Medha AI": {
-            amount: 100,
-            description: "Per Participant"
-        },
-        "Vakchaturya": {
-            amount: 100,
-            description: "Per Participant"
-        },
-        "Samedha": {
-            amount: 100,
-            description: "Per Participant"
-        },
+        "Maya Vyuha": { amount: 150, description: "Per Participant" },
+        "Maya Srishti": { amount: 200, description: "Per Team" },
+        "Karma Kriti": { amount: 150, description: "Per Participant" },
+        "Medha AI": { amount: 100, description: "Per Participant" },
+        "Vakchaturya": { amount: 100, description: "Per Participant" },
+        "Samedha": { amount: 100, description: "Per Participant" },
         "Reverse engineering workshop": {
             amount: 150,
             description: "Per Participant"
@@ -460,24 +449,20 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     function updateRegistration() {
-
         const selectedEvent = eventSelect.value;
         const fee = eventFees[selectedEvent];
 
-        // Team fields
-        if (selectedEvent === "Maya Srishti") {
-            teamMembers.style.display = "flex";
-            member2.required = true;
-            member3.required = false;
-        } else {
-            teamMembers.style.display = "none";
-            member2.required = false;
-            member3.required = false;
+        const isTeam = selectedEvent === "Maya Srishti";
+
+        teamMembers.style.display = isTeam ? "flex" : "none";
+        member2.required = isTeam;
+        member3.required = false;
+
+        if (!isTeam) {
             member2.value = "";
             member3.value = "";
         }
 
-        // Fee display
         if (fee) {
             feeAmount.textContent = "₹" + fee.amount;
             feeDescription.textContent = fee.description;
@@ -490,97 +475,123 @@ document.addEventListener("DOMContentLoaded", function () {
             payButton.disabled = true;
         }
 
-        // Hide payment section when event changes
         paymentSection.style.display = "none";
         transactionId.value = "";
         message.textContent = "";
     }
 
-    // Read event from dashboard URL
     const params = new URLSearchParams(window.location.search);
-    const eventName = params.get("event");
+    const requestedEvent = params.get("event");
 
-    if (eventName && eventFees[eventName]) {
-        eventSelect.value = eventName;
+    if (requestedEvent && eventFees[requestedEvent]) {
+        eventSelect.value = requestedEvent;
     }
 
     eventSelect.addEventListener("change", updateRegistration);
-
     updateRegistration();
 
-    // Show QR after clicking Pay Now
     payButton.addEventListener("click", function () {
-
-        if (!registrationForm.reportValidity()) {
-            return;
-        }
+        if (!form.reportValidity()) return;
 
         paymentSection.style.display = "block";
-
         paymentSection.scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
     });
 
-    // Demo submission message
-    registrationForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-    const eventName = eventSelect.value;
+        if (!form.reportValidity()) return;
 
-    const payload = {
-        event: eventName,
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        college: document.getElementById("college").value.trim(),
-        member2: document.getElementById("member2")?.value.trim() || "",
-        member3: document.getElementById("member3")?.value.trim() || "",
-        transactionId: document.getElementById("transactionId").value.trim()
-    };
+        const selectedEvent = eventSelect.value;
+        const fee = eventFees[selectedEvent];
 
-    if (!registrationForm.reportValidity()) return;
+        if (!fee) {
+            alert("Please select a valid event.");
+            return;
+        }
 
-    if (!payload.transactionId) {
-        alert("Please enter your transaction reference ID.");
-        return;
-    }
+        const reference = transactionId.value.trim();
 
-    const submitButton = registrationForm.querySelector(
-        'button[type="submit"]'
-    );
+        if (!reference) {
+            alert("Please enter your UPI transaction reference ID.");
+            transactionId.focus();
+            return;
+        }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
-
-    try {
-        const body = new URLSearchParams();
-        body.append("payload", JSON.stringify(payload));
-
-        await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: body
-        });
-
-        alert(
-            "Registration request sent! Please confirm with the organizer that your details appear in the registration sheet. Payment is pending verification."
+        const submitButton = form.querySelector(
+            'button[type="submit"]'
         );
 
-        registrationForm.reset();
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "";
 
-    } catch (error) {
-        alert("Unable to send registration. Please try again.");
-        console.error(error);
-    } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Registration";
-    }
+        try {
+            // Find the event UUID automatically
+            const { data: eventRecord, error: eventError } =
+                await supabaseClient
+                    .from("events")
+                    .select("id")
+                    .eq("name", selectedEvent)
+                    .maybeSingle();
+
+            if (eventError) throw eventError;
+
+            if (!eventRecord) {
+                throw new Error(
+                    "Event not found in Supabase: " + selectedEvent
+                );
+            }
+
+            const registrationData = {
+                event_id: eventRecord.id,
+                participant_name:
+                    document.getElementById("name").value.trim(),
+                college:
+                    document.getElementById("college").value.trim(),
+                team_members: selectedEvent === "Maya Srishti"
+                    ? [member2.value.trim(), member3.value.trim()]
+                        .filter(Boolean)
+                    : [],
+                email:
+                    document.getElementById("email").value.trim(),
+                phone:
+                    document.getElementById("phone").value.trim(),
+                transaction_reference: reference,
+                payment_status: "pending",
+                fee_amount: fee.amount
+            };
+
+            const { error: insertError } = await supabaseClient
+                .from("registrations")
+                .insert([registrationData]);
+
+            if (insertError) throw insertError;
+
+            message.textContent =
+                "Registration submitted successfully! Payment is pending verification.";
+
+            form.reset();
+            updateRegistration();
+
+        } catch (error) {
+            console.error("Registration error:", error);
+
+            message.textContent =
+                "Registration failed: " + error.message;
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Registration Details";
+        }
+    });
 });
-
-}); // Closes DOMContentLoaded
 </script>
+    
+            
 
 </body>
 </html>
