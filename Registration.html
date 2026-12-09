@@ -500,95 +500,91 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    form.addEventListener("submit", async function (e) {
-        e.preventDefault();
+    
+registrationForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
 
-        if (!form.reportValidity()) return;
+    if (!registrationForm.reportValidity()) return;
 
-        const selectedEvent = eventSelect.value;
-        const fee = eventFees[selectedEvent];
+    const selectedEvent = eventSelect.value;
+    const fee = eventFees[selectedEvent];
 
-        if (!fee) {
-            alert("Please select a valid event.");
-            return;
+    if (!fee) {
+        message.textContent = "Please select a valid event.";
+        return;
+    }
+
+    const reference = transactionId.value.trim();
+
+    if (!reference) {
+        message.textContent = "Enter your transaction reference ID.";
+        return;
+    }
+
+    const submitButton = registrationForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const { data: eventData, error: eventError } = await db
+            .from("events")
+            .select("id")
+            .eq("name", selectedEvent)
+            .eq("is_active", true)
+            .maybeSingle();
+
+        if (eventError) throw eventError;
+
+        if (!eventData) {
+            throw new Error("Event not found or inactive.");
         }
 
-        const reference = transactionId.value.trim();
+        const team = selectedEvent === "Maya Srishti"
+            ? [member2.value.trim(), member3.value.trim()]
+                .filter(Boolean)
+            : [];
 
-        if (!reference) {
-            alert("Please enter your UPI transaction reference ID.");
-            transactionId.focus();
-            return;
-        }
+        const registrationData = {
+            event_id: eventData.id,
+            participant_name:
+                document.getElementById("name").value.trim(),
+            college:
+                document.getElementById("college").value.trim(),
+            team_members: team,
+            email:
+                document.getElementById("email").value.trim(),
+            phone:
+                document.getElementById("phone").value.trim(),
+            transaction_reference: reference,
+            payment_status: "pending",
+            fee_amount: fee.amount
+        };
 
-        const submitButton = form.querySelector(
-            'button[type="submit"]'
-        );
+        const { error } = await db
+            .from("registrations")
+            .insert([registrationData]);
 
-        submitButton.disabled = true;
-        submitButton.textContent = "Submitting...";
-        message.textContent = "";
+        if (error) throw error;
 
-        try {
-            // Find the event UUID automatically
-            const { data: eventRecord, error: eventError } =
-                await supabaseClient
-                    .from("events")
-                    .select("id")
-                    .eq("name", selectedEvent)
-                    .maybeSingle();
+        message.textContent =
+            "Registration submitted successfully! Payment is pending verification.";
 
-            if (eventError) throw eventError;
+        registrationForm.reset();
+        updateRegistration();
 
-            if (!eventRecord) {
-                throw new Error(
-                    "Event not found in Supabase: " + selectedEvent
-                );
-            }
+    } catch (error) {
+        console.error("SUPABASE ERROR:", error);
+        message.textContent = "Registration failed: " + error.message;
 
-            const registrationData = {
-                event_id: eventRecord.id,
-                participant_name:
-                    document.getElementById("name").value.trim(),
-                college:
-                    document.getElementById("college").value.trim(),
-                team_members: selectedEvent === "Maya Srishti"
-                    ? [member2.value.trim(), member3.value.trim()]
-                        .filter(Boolean)
-                    : [],
-                email:
-                    document.getElementById("email").value.trim(),
-                phone:
-                    document.getElementById("phone").value.trim(),
-                transaction_reference: reference,
-                payment_status: "pending",
-                fee_amount: fee.amount
-            };
-
-            const { error: insertError } = await supabaseClient
-                .from("registrations")
-                .insert([registrationData]);
-
-            if (insertError) throw insertError;
-
-            message.textContent =
-                "Registration submitted successfully! Payment is pending verification.";
-
-            form.reset();
-            updateRegistration();
-
-        } catch (error) {
-            console.error("Registration error:", error);
-
-            message.textContent =
-                "Registration failed: " + error.message;
-
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Submit Registration Details";
-        }
-    });
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Registration Details";
+    }
 });
+    
 </script>
     
             
